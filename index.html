@@ -1,411 +1,312 @@
 <!DOCTYPE html>
 <html lang="ms" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WHITE LABEL (WL) | Record Label | Malaysia | Est. 2027</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Inter & Oswald untuk tipografi moden dan tegas -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-    <!-- Tone.js untuk kesan bunyi simulator pratinjau audio -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Oswald', 'sans-serif'],
-                    },
-                    colors: {
-                        wl: {
-                            white: '#FFFFFF',
-                            offwhite: '#FAFAFA',
-                            light: '#F3F4F6',
-                            dark: '#111111',
-                            charcoal: '#1E1E1E',
-                            gold: '#A39161',
-                            goldLight: '#D4AF37',
-                            muted: '#6B7280'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Gaya tambahan halus untuk efek garis vinyl dan animasi equalizer */
-        .vinyl-ring {
-            background: radial-gradient(circle, #ffffff 28%, #f4f4f5 29%, #ffffff 30%, #f4f4f5 48%, #ffffff 49%, #f4f4f5 68%, #ffffff 69%);
-        }
-        @keyframes eqPulse {
-            0%, 100% { height: 25%; }
-            50% { height: 95%; }
-        }
-        .eq-bar {
-            animation: eqPulse 0.8s ease-in-out infinite;
-        }
-        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
-        .eq-bar:nth-child(3) { animation-delay: 0.4s; }
-        .eq-bar:nth-child(4) { animation-delay: 0.1s; }
-    </style>
-</head>
-<body class="bg-wl-white text-wl-dark font-sans antialiased selection:bg-wl-dark selection:text-wl-white">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WHITE LABEL (WL) | Record Label | Malaysia | Est. 2027</title>
 
-    <!-- ==================== NAVIGASI UTAMA ==================== -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Logo Rasmi WL -->
-                <a href="#" class="flex items-center space-x-3 group">
-                    <div class="w-11 h-11 rounded-full bg-wl-offwhite border border-gray-300 flex items-center justify-center shadow-sm group-hover:border-wl-gold transition-colors">
-                        <!-- Emblem SVG Monogram WL + Salib -->
-                        <svg class="w-7 h-7 text-wl-dark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Salib di bahagian atas tengah -->
-                            <path d="M46 10H54V22H65V29H54V42H46V29H35V22H46V10Z" fill="#111111"/>
-                            <!-- Huruf W geometrik -->
-                            <path d="M16 40H26L37 68L50 45L63 68L74 40H84L65 82H60L50 63L40 82H35L16 40Z" fill="#111111"/>
-                            <!-- Huruf L bersilang dari tengah -->
-                            <path d="M46 66H54V82H78V90H46V66Z" fill="#A39161"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <span class="font-display font-bold text-xl tracking-wider text-wl-dark block leading-none">WHITE LABEL</span>
-                        <span class="text-[10px] font-semibold tracking-[0.2em] text-wl-gold uppercase block mt-1">RECORD LABEL • EST. 2027</span>
-                    </div>
-                </a>
+  <script src="https://cdn.tailwindcss.com"></script>
 
-                <!-- Menu Desktop -->
-                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-700">
-                    <a href="#profil" class="hover:text-wl-dark transition-colors">Profil</a>
-                    <a href="#katalog" class="hover:text-wl-dark transition-colors">Siri Katalog</a>
-                    <a href="#prinsip" class="hover:text-wl-dark transition-colors">Prinsip Kami</a>
-                    <a href="#halatuju" class="hover:text-wl-dark transition-colors">Hala Tuju 2027</a>
-                </nav>
+  <!-- Font Inter & Oswald -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
 
-                <!-- Butang CTA & Menu Mudah Alih -->
-                <div class="flex items-center space-x-3">
-                    <a href="#hantar-demo" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-wl-dark text-white text-xs font-semibold uppercase tracking-wider hover:bg-wl-charcoal transition-all shadow-sm">
-                        Hantar Demo / Sertai
-                    </a>
-                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-lg border border-gray-200 text-wl-dark hover:bg-gray-100">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
+  <!-- Tone.js untuk simulator audio -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
-        <!-- Menu Dropdown Mudah Alih -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
-            <a href="#profil" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-800 hover:bg-gray-50">Profil</a>
-            <a href="#katalog" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-800 hover:bg-gray-50">Siri Katalog</a>
-            <a href="#prinsip" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-800 hover:bg-gray-50">Prinsip Kami</a>
-            <a href="#halatuju" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-800 hover:bg-gray-50">Hala Tuju 2027</a>
-            <div class="pt-2">
-                <a href="#hantar-demo" class="mobile-link block w-full text-center px-4 py-3 rounded-full bg-wl-dark text-white text-xs font-semibold uppercase tracking-wider">
-                    Hantar Demo / Sertai
-                </a>
-            </div>
-        </div>
-    </header>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'sans-serif'],
+          },
+          colors: {
+            wl: {
+              white: '#FFFFFF',
+              offwhite: '#FAFAFA',
+              light: '#F3F4F6',
+              dark: '#111111',
+              charcoal: '#1E1E1E',
+              gold: '#A39161',
+              goldLight: '#D4AF37',
+              muted: '#6B7280',
+            }
+          }
+        }
+      }
+    };
+  </script>
 
-    <!-- ==================== HERO SECTION ==================== -->
-    <section class="relative overflow-hidden bg-wl-offwhite border-b border-gray-200 py-16 sm:py-24 lg:py-28">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <!-- Kandungan Teks Hero -->
-                <div class="lg:col-span-7 text-center lg:text-left">
-                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white border border-gray-200 shadow-xs mb-6">
-                        <span class="w-2 h-2 rounded-full bg-wl-gold"></span>
-                        <span class="text-xs font-semibold tracking-widest uppercase text-gray-700">Sabah • Sarawak • Semenanjung</span>
-                    </div>
+  <!-- CSS Asas Terbina Dalam: Memaksa lebar penuh & susun atur kemas walaupun tanpa CDN -->
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-                    <h1 class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl tracking-tight text-wl-dark uppercase leading-[1.05]">
-                        WHITE LABEL <span class="text-wl-gold">(WL)</span>
-                    </h1>
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: #FFFFFF;
+      color: #111111;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      text-align: left;
+      line-height: 1.6;
+    }
 
-                    <p class="mt-4 font-display text-lg sm:text-xl tracking-wide text-gray-800 uppercase">
-                        Label Rakaman Indie Menyeluruh di Bawah Naungan Heavy Metal Christian Community Malaysia (HMCCM) — <span class="underline decoration-wl-gold decoration-2 underline-offset-4">Est. 2027</span>
-                    </p>
+    header, nav, main, section, footer {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
 
-                    <p class="mt-6 text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                        Membawa simbolisme cahaya, ketulusan, dan kreativiti tanpa batas. White Label menghimpunkan pemuzik komuniti dan gereja merentasi pelbagai aliran muzik—daripada pujian akustik hingga <em class="text-wl-dark font-medium not-italic">heavy metal</em>—di bawah satu payung penerbitan dan pengedaran yang telus.
-                    </p>
+    .wl-container {
+      width: 100%;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
 
-                    <div class="mt-9 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <a href="#katalog" class="w-full sm:w-auto px-8 py-4 rounded-full bg-wl-dark text-white text-sm font-semibold uppercase tracking-wider hover:bg-wl-charcoal transition-all shadow-md text-center">
-                            Terokai Katalog
-                        </a>
-                        <a href="#hantar-demo" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-wl-dark border border-gray-300 text-sm font-semibold uppercase tracking-wider hover:border-wl-dark transition-all text-center">
-                            Hantar Demo 2027
-                        </a>
-                    </div>
-                </div>
+    .font-display {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.04em;
+    }
 
-                <!-- Emblem Bulat Rasmi "White Label" (Inspirasi Piring Hitam Putih) -->
-                <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full vinyl-ring border border-gray-200 shadow-2xl flex flex-col items-center justify-center p-8 text-center select-none">
-                        <!-- Garis Dalam Halus -->
-                        <div class="absolute inset-4 rounded-full border border-gray-200/80 pointer-events-none"></div>
-                        <div class="absolute inset-6 rounded-full border border-wl-gold/30 pointer-events-none"></div>
+    .vinyl-ring {
+      background: radial-gradient(circle, #ffffff 28%, #f4f4f5 29%, #ffffff 30%, #f4f4f5 48%, #ffffff 49%, #f4f4f5 68%);
+    }
 
-                        <span class="font-display font-bold text-2xl sm:text-3xl tracking-wider text-wl-dark uppercase">WHITE LABEL</span>
-                        <span class="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] text-wl-gold uppercase mt-2 border-b border-gray-200 pb-2.5">
-                            RECORD LABEL | MALAYSIA | EST. 2027
-                        </span>
+    @keyframes eqPulse {
+      0%, 100% { height: 25%; }
+      50% { height: 95%; }
+    }
 
-                        <!-- Emblem SVG Utama -->
-                        <svg class="w-28 h-28 sm:w-32 sm:h-32 mt-3" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Salib di puncak tengah -->
-                            <path d="M55 8H65V22H78V31H65V46H55V31H42V22H55V8Z" fill="#111111"/>
-                            <!-- Monogram W tajam -->
-                            <path d="M18 42H30L44 76L60 49L76 76L90 42H102L79 94H73L60 70L47 94H41L18 42Z" fill="#111111"/>
-                            <!-- Monogram L bersilang -->
-                            <path d="M55 74H65V94H94V104H55V74Z" fill="#A39161"/>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    .eq-bar {
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background-color: #A39161;
+      margin-right: 3px;
+      animation: eqPulse 0.8s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.6s; }
 
-    <!-- ==================== TENTANG & IDENTITI ==================== -->
-    <section id="profil" class="py-20 sm:py-24 bg-white border-b border-gray-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                <div class="lg:col-span-5">
-                    <span class="text-xs font-bold tracking-[0.22em] text-wl-gold uppercase">01 / Profil & Identiti</span>
-                    <h2 class="mt-3 font-display font-bold text-3xl sm:text-4xl text-wl-dark uppercase tracking-tight">
-                        Dari Akar Komuniti Metal Ke Payung Muzik Menyeluruh
-                    </h2>
-                    <div class="w-16 h-1 bg-wl-dark mt-5 rounded-full"></div>
-                </div>
+    .wl-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #E5E7EB;
+    }
 
-                <div class="lg:col-span-7 space-y-6 text-gray-600 leading-relaxed">
-                    <p class="text-lg text-gray-800 font-medium">
-                        Lahir daripada semangat persaudaraan <strong>Heavy Metal Christian Community Malaysia (HMCCM)</strong>, White Label (WL) dibangunkan sebagai sebuah label rakaman indie yang inklusif, bersih, dan berteraskan nilai iman serta kreativiti tulen.
-                    </p>
-                    <p>
-                        Walaupun berakar daripada komuniti muzik berat, kami menyedari bahawa bakat dalam kalangan pemuzik tempatan dan gereja di <strong>Sabah, Sarawak, dan Semenanjung Malaysia</strong> merangkumi spektrum bunyi yang jauh lebih luas. Justeru, White Label dibuka kepada <strong>semua genre muzik</strong>—daripada pujian akustik, pop/balada, dan eksperimental, sehinggalah ke <em>heavy metal</em> dan <em>metal worship</em>.
-                    </p>
+    .wl-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 12px;
+    }
 
-                    <!-- Statistik / Fakta Ringkas -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-                        <div class="p-5 rounded-2xl bg-wl-offwhite border border-gray-200">
-                            <span class="font-display font-bold text-2xl text-wl-dark block">ALL-GENRE</span>
-                            <span class="text-xs text-gray-500 mt-1 block">Terbuka untuk pelbagai aliran muzik komuniti & gereja</span>
-                        </div>
-                        <div class="p-5 rounded-2xl bg-wl-offwhite border border-gray-200">
-                            <span class="font-display font-bold text-2xl text-wl-dark block">100% HAK</span>
-                            <span class="text-xs text-gray-500 mt-1 block">Hak cipta lagu kekal milik pencipta & band asal</span>
-                        </div>
-                        <div class="p-5 rounded-2xl bg-wl-offwhite border border-gray-200">
-                            <span class="font-display font-bold text-2xl text-wl-gold block">EST. 2027</span>
-                            <span class="text-xs text-gray-500 mt-1 block">Pelancaran rasmi katalog digital & CD terhad</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    .wl-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #111111;
+    }
 
-    <!-- ==================== SIRI KATALOG (INTERAKTIF) ==================== -->
-    <section id="katalog" class="py-20 sm:py-24 bg-wl-offwhite border-b border-gray-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-                <div>
-                    <span class="text-xs font-bold tracking-[0.22em] text-wl-gold uppercase">02 / Struktur Katalog</span>
-                    <h2 class="mt-3 font-display font-bold text-3xl sm:text-4xl text-wl-dark uppercase tracking-tight">
-                        Siri Katalog & Rilis Bakal Tiba
-                    </h2>
-                    <p class="mt-2 text-gray-600 max-w-xl">
-                        Setiap rilis disusun mengikut siri khusus supaya identiti muzik kekal jelas untuk pendengar dan platform penstriman.
-                    </p>
-                </div>
+    .wl-brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      background-color: #111111;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
 
-                <!-- Tab Penapis Interaktif -->
-                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Penapis Siri Katalog">
-                    <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-wl-dark text-white transition-all cursor-pointer">
-                        Semua Siri
-                    </button>
-                    <button data-filter="WL Main" class="filter-btn px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-white text-gray-700 border border-gray-200 hover:border-wl-dark transition-all cursor-pointer">
-                        WL Main
-                    </button>
-                    <button data-filter="WL Heavy" class="filter-btn px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-white text-gray-700 border border-gray-200 hover:border-wl-dark transition-all cursor-pointer">
-                        WL Heavy
-                    </button>
-                    <button data-filter="WL Live" class="filter-btn px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-white text-gray-700 border border-gray-200 hover:border-wl-dark transition-all cursor-pointer">
-                        WL Live / Sessions
-                    </button>
-                </div>
-            </div>
+    .wl-nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+    }
 
-            <!-- Penerangan 3 Siri Utama -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-                <div class="p-6 rounded-2xl bg-white border border-gray-200 shadow-xs">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="px-3 py-1 rounded-full bg-gray-100 text-wl-dark font-display font-bold text-xs tracking-wider uppercase">WL MAIN</span>
-                        <span class="text-xs text-gray-400 font-mono">CAT-01</span>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-wl-dark uppercase">Pujian, Akustik & Pelbagai Genre</h3>
-                    <p class="mt-2 text-sm text-gray-600 leading-relaxed">
-                        Rilis pujian dan penyembahan kontemporari, akustik, pop/balada, serta karya eksperimental daripada komuniti kreatif.
-                    </p>
-                </div>
+    .wl-nav-links a {
+      color: #374151;
+      text-decoration: none;
+    }
 
-                <div class="p-6 rounded-2xl bg-wl-dark text-white border border-wl-dark shadow-xs">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="px-3 py-1 rounded-full bg-wl-gold/20 text-wl-goldLight font-display font-bold text-xs tracking-wider uppercase">WL HEAVY</span>
-                        <span class="text-xs text-gray-400 font-mono">CAT-02</span>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-white uppercase">Metal, Hard Rock & Metal Worship</h3>
-                    <p class="mt-2 text-sm text-gray-300 leading-relaxed">
-                        Khususan <em>heavy metal</em>, <em>hard rock</em>, <em>metalcore</em>, <em>symphonic metal</em>, dan gubahan <em>metal worship</em> bertenaga tinggi.
-                    </p>
-                </div>
+    .wl-nav-links a:hover {
+      color: #111111;
+    }
 
-                <div class="p-6 rounded-2xl bg-white border border-gray-200 shadow-xs">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="px-3 py-1 rounded-full bg-gray-100 text-wl-dark font-display font-bold text-xs tracking-wider uppercase">WL LIVE / SESSIONS</span>
-                        <span class="text-xs text-gray-400 font-mono">CAT-03</span>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-wl-dark uppercase">Rakaman Langsung & Sesi Komuniti</h3>
-                    <p class="mt-2 text-sm text-gray-600 leading-relaxed">
-                        Rakaman sesi akustik langsung, persembahan komuniti, dan kolaborasi eksklusif merentasi negeri.
-                    </p>
-                </div>
-            </div>
+    @media (min-width: 768px) {
+      .wl-nav-links {
+        display: flex;
+      }
+      .wl-mobile-toggle {
+        display: none;
+      }
+    }
 
-            <!-- Kad Rilis Pra-Pelancaran 2027 (Boleh Ditapis & Dimainkan) -->
-            <div id="releases-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Item 1 -->
-                <article data-series="WL Main" class="release-card group rounded-2xl bg-white border border-gray-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="relative aspect-square bg-wl-offwhite border-b border-gray-100 p-8 flex flex-col items-center justify-center text-center">
-                            <div class="w-36 h-36 rounded-full vinyl-ring border border-gray-300 flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform duration-300">
-                                <span class="font-display font-bold text-sm tracking-widest text-wl-dark">VOL. 01</span>
-                            </div>
-                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white border border-gray-200 text-[11px] font-bold uppercase tracking-wider text-wl-dark">
-                                WL Main
-                            </span>
-                            <span class="absolute top-4 right-4 text-[11px] font-mono text-gray-400">WL-2027-001</span>
-                        </div>
-                        <div class="p-6">
-                            <h4 class="font-display font-bold text-xl text-wl-dark uppercase">White Label Vol. 1: Kompilasi Komuniti</h4>
-                            <p class="text-xs font-medium text-wl-gold uppercase tracking-wider mt-1">Pelbagai Artis HMCCM • Digital & CD Terhad</p>
-                            <p class="text-sm text-gray-600 mt-3 leading-relaxed">
-                                Album kompilasi pembukaan menghimpunkan karya sulung pemuzik dari Sabah, Sarawak, dan Semenanjung.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6">
-                        <button onclick="playPreview('White Label Vol. 1: Kompilasi Komuniti', 'WL Main • Pelbagai Artis HMCCM', 'main')" class="w-full py-3 px-4 rounded-xl bg-wl-offwhite hover:bg-wl-dark text-wl-dark hover:text-white border border-gray-200 text-xs font-semibold uppercase tracking-wider flex items-center justify-center space-x-2 transition-colors cursor-pointer">
-                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
-                            <span>Dengar Pratinjau Audio</span>
-                        </button>
-                    </div>
-                </article>
+    .wl-mobile-toggle {
+      background: #FFFFFF;
+      border: 1px solid #D1D5DB;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #111111;
+      cursor: pointer;
+    }
 
-                <!-- Item 2 -->
-                <article data-series="WL Heavy" class="release-card group rounded-2xl bg-white border border-gray-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="relative aspect-square bg-wl-dark border-b border-gray-800 p-8 flex flex-col items-center justify-center text-center">
-                            <div class="w-36 h-36 rounded-full border border-wl-gold/50 bg-wl-charcoal flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform duration-300">
-                                <span class="font-display font-bold text-sm tracking-widest text-wl-goldLight">HEAVY</span>
-                            </div>
-                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-wl-gold text-white text-[11px] font-bold uppercase tracking-wider">
-                                WL Heavy
-                            </span>
-                            <span class="absolute top-4 right-4 text-[11px] font-mono text-gray-400">WL-2027-002</span>
-                        </div>
-                        <div class="p-6">
-                            <h4 class="font-display font-bold text-xl text-wl-dark uppercase">Borneo Heavy Anthem</h4>
-                            <p class="text-xs font-medium text-wl-gold uppercase tracking-wider mt-1">Projek Khas Metal Worship • Sabah & Sarawak</p>
-                            <p class="text-sm text-gray-600 mt-3 leading-relaxed">
-                                Gabungan riff <em>heavy metal</em> moden dan lirik pujian penuh pengharapan daripada pemuzik komuniti Borneo.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6">
-                        <button onclick="playPreview('Borneo Heavy Anthem', 'WL Heavy • Projek Metal Worship', 'heavy')" class="w-full py-3 px-4 rounded-xl bg-wl-offwhite hover:bg-wl-dark text-wl-dark hover:text-white border border-gray-200 text-xs font-semibold uppercase tracking-wider flex items-center justify-center space-x-2 transition-colors cursor-pointer">
-                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
-                            <span>Dengar Pratinjau Audio</span>
-                        </button>
-                    </div>
-                </article>
+    .wl-mobile-menu {
+      display: none;
+      padding: 12px 20px 20px;
+      border-top: 1px solid #E5E7EB;
+      background: #FFFFFF;
+    }
 
-                <!-- Item 3 -->
-                <article data-series="WL Live" class="release-card group rounded-2xl bg-white border border-gray-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="relative aspect-square bg-wl-offwhite border-b border-gray-100 p-8 flex flex-col items-center justify-center text-center">
-                            <div class="w-36 h-36 rounded-full vinyl-ring border border-gray-300 flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform duration-300">
-                                <span class="font-display font-bold text-sm tracking-widest text-wl-dark">SESSIONS</span>
-                            </div>
-                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white border border-gray-200 text-[11px] font-bold uppercase tracking-wider text-wl-dark">
-                                WL Live
-                            </span>
-                            <span class="absolute top-4 right-4 text-[11px] font-mono text-gray-400">WL-2027-003</span>
-                        </div>
-                        <div class="p-6">
-                            <h4 class="font-display font-bold text-xl text-wl-dark uppercase">Acoustic Sanctuary Sessions</h4>
-                            <p class="text-xs font-medium text-wl-gold uppercase tracking-wider mt-1">Rakaman Langsung • Sesi Komuniti</p>
-                            <p class="text-sm text-gray-600 mt-3 leading-relaxed">
-                                Susunan semula lagu-lagu pilihan secara akustik intim, dirakam secara langsung bersama komuniti tempatan.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6">
-                        <button onclick="playPreview('Acoustic Sanctuary Sessions', 'WL Live • Rakaman Langsung', 'live')" class="w-full py-3 px-4 rounded-xl bg-wl-offwhite hover:bg-wl-dark text-wl-dark hover:text-white border border-gray-200 text-xs font-semibold uppercase tracking-wider flex items-center justify-center space-x-2 transition-colors cursor-pointer">
-                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
-                            <span>Dengar Pratinjau Audio</span>
-                        </button>
-                    </div>
-                </article>
-            </div>
+    .wl-mobile-menu.open {
+      display: block;
+    }
 
-            <!-- Bar Simulator Pratinjau Audio Interaktif -->
-            <div id="audio-player-bar" class="hidden mt-8 p-4 sm:p-5 rounded-2xl bg-wl-dark text-white border border-gray-800 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="flex items-center space-x-4 w-full sm:w-auto">
-                    <div class="w-11 h-11 rounded-xl bg-wl-gold/20 border border-wl-gold/40 flex items-end justify-center space-x-1 p-2.5 shrink-0">
-                        <span class="eq-bar w-1 bg-wl-goldLight rounded-full"></span>
-                        <span class="eq-bar w-1 bg-wl-goldLight rounded-full"></span>
-                        <span class="eq-bar w-1 bg-wl-goldLight rounded-full"></span>
-                        <span class="eq-bar w-1 bg-wl-goldLight rounded-full"></span>
-                    </div>
-                    <div>
-                        <span class="text-[10px] font-mono uppercase tracking-widest text-wl-goldLight block">Simulator Teaser Audio 2027</span>
-                        <h5 id="player-title" class="font-display font-bold text-base uppercase tracking-wide">Tajuk Trek</h5>
-                        <p id="player-subtitle" class="text-xs text-gray-400">Siri Katalog</p>
-                    </div>
-                </div>
-                <div class="flex items-center space-x-3 w-full sm:w-auto justify-end">
-                    <button onclick="stopPreview()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer">
-                        Hentikan Audio
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
+    .wl-mobile-menu a {
+      display: block;
+      padding: 10px 0;
+      color: #111111;
+      text-decoration: none;
+      border-bottom: 1px solid #F3F4F6;
+      font-weight: 500;
+    }
 
-    <!-- ==================== PRINSIP & KOMITMEN LABEL (6 TERAS) ==================== -->
-    <section id="prinsip" class="py-20 sm:py-24 bg-white border-b border-gray-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-xs font-bold tracking-[0.22em] text-wl-gold uppercase">03 / Prinsip Operasional</span>
-                <h2 class="mt-3 font-display font-bold text-3xl sm:text-4xl text-wl-dark uppercase tracking-tight">
-                    6 Teras Komitmen White Label
-                </h2>
-                <p class="mt-3 text-gray-600">
-                    Dibina atas dasar integriti, ketelusan, dan piawaian profesional bagi melindungi hak pencipta serta menjaga mutu setiap karya yang diterbitkan.
-                </p>
-            </div>
+    .wl-hero {
+      padding: 56px 0;
+      background: linear-gradient(180deg, #FAFAFA 0%, #FFFFFF 100%);
+      border-bottom: 1px solid #E5E7EB;
+    }
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Teras 1 -->
-                <div class="p-7 rounded-2xl bg-wl-offwhite border border-gray-200 hover:border-wl-gold transition-colors">
-                    <span class="font-display font-bold text-sm text-wl-gold">01</span>
-                    <h3 class="mt-2 font-display font-bold text-xl text-wl-dark uppe
+    .wl-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .wl-grid-2 {
+        grid-template-columns: 1.35fr 0.65fr;
+        gap: 48px;
+      }
+    }
+
+    .wl-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .wl-grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .wl-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .wl-pill {
+      display: inline-block;
+      background: #F3F4F6;
+      color: #111111;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      margin-bottom: 16px;
+    }
+
+    .wl-h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.25rem, 6vw, 4rem);
+      line-height: 1.05;
+      margin: 0 0 16px;
+      color: #111111;
+      text-transform: uppercase;
+    }
+
+    .wl-h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      color: #111111;
+      text-transform: uppercase;
+    }
+
+    .wl-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .wl-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #111111;
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      border: 1px solid #111111;
+      cursor: pointer;
+    }
+
+    .wl-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      color: #111111;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      border: 1px solid #D1D5DB;
+      cursor: pointer;
+    }
+
+    .wl-btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #A39161;
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 8px;
